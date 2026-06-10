@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Porra Mundial 2026 — Ranking</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #1a6b3c;
+    --verde-claro: #2ecc71;
+    --amarillo: #f5c542;
+    --rojo: #e53e3e;
+    --bg: #0d1f0f;
+    --surface: #132916;
+    --border: #1e3d22;
+    --text: #e8f5e9;
+    --muted: #6b9e74;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(46,204,113,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 100%, rgba(245,197,66,0.05) 0%, transparent 60%);
+  }
+
+  header {
+    padding: 32px 24px 20px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .trophy {
+    font-size: 36px;
+    display: block;
+    margin-bottom: 8px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(32px, 8vw, 56px);
+    letter-spacing: 3px;
+    color: var(--amarillo);
+    line-height: 1;
+  }
+
+  .subtitle {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  .update-info {
+    margin-top: 12px;
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--verde-claro);
+    animation: blink 1.5s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+  }
+
+  /* Podio top 3 */
+  .podio {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 32px;
+    padding: 0 8px;
+  }
+
+  .podio-item {
+    flex: 1;
+    max-width: 160px;
+    text-align: center;
+    border-radius: 12px 12px 0 0;
+    padding: 16px 8px 12px;
+    position: relative;
+    transition: transform 0.2s;
+  }
+
+  .podio-item:hover { transform: translateY(-3px); }
+
+  .podio-1 {
+    background: linear-gradient(180deg, rgba(245,197,66,0.2) 0%, rgba(245,197,66,0.05) 100%);
+    border: 1px solid rgba(245,197,66,0.4);
+    order: 2;
+    min-height: 140px;
+  }
+
+  .podio-2 {
+    background: linear-gradient(180deg, rgba(200,200,200,0.15) 0%, rgba(200,200,200,0.03) 100%);
+    border: 1px solid rgba(200,200,200,0.25);
+    order: 1;
+    min-height: 110px;
+  }
+
+  .podio-3 {
+    background: linear-gradient(180deg, rgba(180,120,60,0.15) 0%, rgba(180,120,60,0.03) 100%);
+    border: 1px solid rgba(180,120,60,0.25);
+    order: 3;
+    min-height: 90px;
+  }
+
+  .podio-medal { font-size: 24px; display: block; margin-bottom: 6px; }
+  .podio-nombre { font-size: 13px; font-weight: 600; color: var(--text); }
+  .podio-pts {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--amarillo);
+    line-height: 1;
+    margin-top: 4px;
+  }
+  .podio-pts-label { font-size: 10px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+
+  /* Tabla */
+  .tabla-header {
+    display: grid;
+    grid-template-columns: 36px 1fr 60px 60px 60px 72px;
+    gap: 4px;
+    padding: 8px 12px;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 4px;
+  }
+
+  .tabla-header span:not(:first-child) { text-align: right; }
+
+  .fila {
+    display: grid;
+    grid-template-columns: 36px 1fr 60px 60px 60px 72px;
+    gap: 4px;
+    padding: 12px 12px;
+    border-radius: 8px;
+    margin-bottom: 3px;
+    align-items: center;
+    border: 1px solid transparent;
+    transition: all 0.15s;
+    cursor: default;
+  }
+
+  .fila:hover {
+    background: rgba(46,204,113,0.05);
+    border-color: var(--border);
+  }
+
+  .fila-top1 { background: rgba(245,197,66,0.08); border-color: rgba(245,197,66,0.2); }
+  .fila-top2 { background: rgba(200,200,200,0.06); border-color: rgba(200,200,200,0.15); }
+  .fila-top3 { background: rgba(180,120,60,0.07); border-color: rgba(180,120,60,0.18); }
+
+  .fila-pos {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .fila-top1 .fila-pos { color: var(--amarillo); }
+  .fila-top2 .fila-pos { color: #c0c0c0; }
+  .fila-top3 .fila-pos { color: #cd7f32; }
+
+  .fila-nombre { font-size: 14px; font-weight: 500; }
+  .fila-top1 .fila-nombre { color: var(--amarillo); }
+
+  .fila-num {
+    text-align: right;
+    font-size: 13px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fila-total {
+    text-align: right;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--verde-claro);
+  }
+
+  .fila-top1 .fila-total { color: var(--amarillo); }
+
+  /* Barra de puntos */
+  .barra-container {
+    grid-column: 1 / -1;
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    margin-top: 6px;
+    overflow: hidden;
+    display: none;
+  }
+
+  .barra-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--verde-claro), var(--amarillo));
+    transition: width 0.8s ease;
+  }
+
+  /* Loading / error */
+  .estado {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+  }
+
+  .estado .icono { font-size: 40px; margin-bottom: 12px; display: block; }
+  .estado p { font-size: 14px; }
+
+  .spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid var(--border);
+    border-top-color: var(--verde-claro);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 16px;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Refresh btn */
+  .refresh-btn {
+    display: block;
+    margin: 24px auto 0;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    padding: 8px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: all 0.15s;
+  }
+
+  .refresh-btn:hover { border-color: var(--verde-claro); color: var(--verde-claro); }
+
+  .countdown {
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 10px;
+    letter-spacing: 1px;
+  }
+
+  @media (max-width: 480px) {
+    .tabla-header, .fila {
+      grid-template-columns: 30px 1fr 50px 50px 50px 60px;
+    }
+    .tabla-header span:nth-child(3),
+    .tabla-header span:nth-child(4),
+    .tabla-header span:nth-child(5) { display: none; }
+    .fila-num:nth-child(3),
+    .fila-num:nth-child(4),
+    .fila-num:nth-child(5) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="trophy">🏆</span>
+  <h1>PORRA MUNDIAL 2026</h1>
+  <p class="subtitle">Clasificación en directo</p>
+  <div class="update-info">
+    <span class="dot"></span>
+    <span id="ultima-actualizacion">Cargando...</span>
+  </div>
+</header>
+
+<div class="container">
+  <div id="podio" class="podio" style="display:none"></div>
+  <div class="tabla-header">
+    <span>#</span>
+    <span>Participante</span>
+    <span>Part.</span>
+    <span>Grupos</span>
+    <span>Pregs.</span>
+    <span>Total</span>
+  </div>
+  <div id="tabla"></div>
+  <button class="refresh-btn" onclick="cargarDatos()">↻ Actualizar</button>
+  <p class="countdown" id="countdown"></p>
+</div>
+
+<script>
+// ── CONFIGURACIÓN ──────────────────────────────────────────
+const SHEET_ID = '1lGc4LOEz8g9jnncEE_ZYeENO5BqfAYYTJ2EaVaHTYIs';
+const SHEET_NAME = 'PUNTOS'; // Leemos de PUNTOS porque tiene los datos en orden fijo
+
+// URL de la API pública de Google Sheets (no requiere auth si la hoja es pública)
+function getURL() {
+  return `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_NAME)}&range=A1:E20`;
+}
+
+let maxPuntos = 1;
+let timerInterval = null;
+let segundosRestantes = 120;
+
+async function cargarDatos() {
+  const tabla = document.getElementById('tabla');
+  const podio = document.getElementById('podio');
+  tabla.innerHTML = '<div class="estado"><div class="spinner"></div><p>Cargando ranking...</p></div>';
+  podio.style.display = 'none';
+
+  try {
+    const url = getURL() + '&t=' + Date.now(); // cache bust
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const csv = await res.text();
+    const filas = parsearCSV(csv);
+
+    if (!filas || filas.length < 2) throw new Error('Sin datos');
+
+    // Cabecera en fila 0, datos desde fila 1
+    const datos = filas.slice(1)
+      .filter(f => f[0] && f[0].trim() !== '')
+      .map(f => ({
+        nombre: f[0] ? f[0].trim() : '',
+        partidos: parseInt(f[1]) || 0,
+        grupos: parseInt(f[2]) || 0,
+        preguntas: parseInt(f[3]) || 0,
+        total: parseInt(f[4]) || 0
+      }))
+      .sort((a, b) => b.total - a.total);
+
+    if (datos.length === 0) throw new Error('Sin participantes');
+
+    maxPuntos = Math.max(...datos.map(d => d.total), 1);
+    renderPodio(datos);
+    renderTabla(datos);
+
+    const ahora = new Date();
+    document.getElementById('ultima-actualizacion').textContent =
+      'Actualizado a las ' + ahora.getHours().toString().padStart(2,'0') + ':' + ahora.getMinutes().toString().padStart(2,'0') + ':' + ahora.getSeconds().toString().padStart(2,'0');
+
+    iniciarCountdown();
+  } catch(e) {
+    tabla.innerHTML = `
+      <div class="estado">
+        <span class="icono">⚠️</span>
+        <p>No se pudieron cargar los datos.</p>
+        <p style="margin-top:8px;font-size:12px">Asegúrate de que la hoja está compartida públicamente.</p>
+      </div>`;
+    document.getElementById('ultima-actualizacion').textContent = 'Error al cargar';
+  }
+}
+
+function parsearCSV(csv) {
+  return csv.trim().split('\n').map(linea => {
+    const resultado = [];
+    let dentro = false, campo = '';
+    for (let i = 0; i < linea.length; i++) {
+      const c = linea[i];
+      if (c === '"') { dentro = !dentro; }
+      else if (c === ',' && !dentro) { resultado.push(campo); campo = ''; }
+      else { campo += c; }
+    }
+    resultado.push(campo);
+    return resultado;
+  });
+}
+
+function renderPodio(datos) {
+  const podio = document.getElementById('podio');
+  if (datos.length < 3) { podio.style.display = 'none'; return; }
+
+  const medallas = ['🥇','🥈','🥉'];
+  const orden = [1, 0, 2]; // 2º, 1º, 3º para efecto podio visual
+
+  podio.innerHTML = orden.map(idx => {
+    const d = datos[idx];
+    if (!d) return '';
+    return `
+      <div class="podio-item podio-${idx+1}">
+        <span class="podio-medal">${medallas[idx]}</span>
+        <div class="podio-nombre">${d.nombre}</div>
+        <div class="podio-pts">${d.total}</div>
+        <div class="podio-pts-label">puntos</div>
+      </div>`;
+  }).join('');
+  podio.style.display = 'flex';
+}
+
+function renderTabla(datos) {
+  const tabla = document.getElementById('tabla');
+  tabla.innerHTML = datos.map((d, i) => {
+    const pos = i + 1;
+    const clasePos = pos === 1 ? 'fila-top1' : pos === 2 ? 'fila-top2' : pos === 3 ? 'fila-top3' : '';
+    const pct = maxPuntos > 0 ? (d.total / maxPuntos * 100).toFixed(1) : 0;
+    return `
+      <div class="fila ${clasePos}">
+        <span class="fila-pos">${pos}</span>
+        <span class="fila-nombre">${d.nombre}</span>
+        <span class="fila-num">${d.partidos}</span>
+        <span class="fila-num">${d.grupos}</span>
+        <span class="fila-num">${d.preguntas}</span>
+        <span class="fila-total">${d.total}</span>
+      </div>`;
+  }).join('');
+}
+
+function iniciarCountdown() {
+  if (timerInterval) clearInterval(timerInterval);
+  segundosRestantes = 120;
+  actualizarCountdown();
+  timerInterval = setInterval(() => {
+    segundosRestantes--;
+    actualizarCountdown();
+    if (segundosRestantes <= 0) {
+      cargarDatos();
+    }
+  }, 1000);
+}
+
+function actualizarCountdown() {
+  const el = document.getElementById('countdown');
+  if (segundosRestantes > 0) {
+    el.textContent = 'Próxima actualización en ' + segundosRestantes + 's';
+  } else {
+    el.textContent = 'Actualizando...';
+  }
+}
+
+// Arrancar
+cargarDatos();
+</script>
+</body>
+</html>
