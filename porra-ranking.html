@@ -65,6 +65,19 @@
     margin-top: 6px;
   }
 
+  .ultimo-resultado {
+    font-size: 13px;
+    color: var(--amarillo);
+    margin-top: 8px;
+    font-weight: 500;
+    min-height: 18px;
+  }
+
+  .ultimo-resultado span {
+    color: var(--text);
+    font-weight: 400;
+  }
+
   .update-info {
     margin-top: 12px;
     font-size: 11px;
@@ -301,7 +314,8 @@
 <header>
   <span class="trophy">🏆</span>
   <h1>PORRA MUNDIAL 2026</h1>
-  <p class="subtitle">Clasificación en directo</p>
+  <p class="subtitle">Porra Mundial 2026</p>
+  <p class="ultimo-resultado" id="ultimo-resultado">Cargando último resultado...</p>
   <div class="update-info">
     <span class="dot"></span>
     <span id="ultima-actualizacion">Cargando...</span>
@@ -331,6 +345,10 @@ const SHEET_NAME = 'PUNTOS'; // Leemos de PUNTOS porque tiene los datos en orden
 // URL de la API pública de Google Sheets (no requiere auth si la hoja es pública)
 function getURL() {
   return `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_NAME)}&range=A1:E20`;
+}
+
+function getURLUltimoResultado() {
+  return `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=CONFIG&range=A25&t=` + Date.now();
 }
 
 let maxPuntos = 1;
@@ -373,6 +391,22 @@ async function cargarDatos() {
     const ahora = new Date();
     document.getElementById('ultima-actualizacion').textContent =
       'Actualizado a las ' + ahora.getHours().toString().padStart(2,'0') + ':' + ahora.getMinutes().toString().padStart(2,'0') + ':' + ahora.getSeconds().toString().padStart(2,'0');
+
+    // Cargar último resultado desde CONFIG!A25
+    try {
+      var resUrl = getURLUltimoResultado();
+      var resRes = await fetch(resUrl);
+      var resCsv = await resRes.text();
+      var ultimoVal = resCsv.replace(/"/g,'').trim();
+      var elUltimo = document.getElementById('ultimo-resultado');
+      if (ultimoVal && ultimoVal !== '') {
+        elUltimo.innerHTML = 'Último resultado: <span>' + ultimoVal + '</span>';
+      } else {
+        elUltimo.innerHTML = 'Aún no hay resultados';
+      }
+    } catch(e2) {
+      document.getElementById('ultimo-resultado').innerHTML = '';
+    }
 
     iniciarCountdown();
   } catch(e) {
